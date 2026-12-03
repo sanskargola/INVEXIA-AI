@@ -1,0 +1,99 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: invexia-mysql
+    restart: unless-stopped
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --sql-mode=STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-invexia}
+      MYSQL_USER: ${MYSQL_USER:-invexia}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-invexia_dev_pass_2026}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-invexia_root_pass_2026}
+    ports:
+      - "${MYSQL_PORT:-3307}:3306"
+    volumes:
+      - invexia_mysql_data:/var/lib/mysql
+      - ./mysql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    container_name: invexia-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - invexia_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build:
+      context: ..
+      dockerfile: infrastructure/backend.Dockerfile
+    container_name: invexia-backend
+    restart: unless-stopped
+    env_file:
+      - ../.env
+    environment:
+      DATABASE_URL: mysql+asyncmy://${MYSQL_USER:-invexia}:${MYSQL_PASSWORD:-invexia_dev_pass_2026}@mysql:3306/${MYSQL_DATABASE:-invexia}
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    command: >
+      sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+
+  worker:
+    build:
+      context: ..
+      dockerfile: infrastructure/worker.Dockerfile
+    container_name: invexia-worker
+    restart: unless-stopped
+    env_file:
+      - ../.env
+    environment:
+      DATABASE_URL: mysql+asyncmy://${MYSQL_USER:-invexia}:${MYSQL_PASSWORD:-invexia_dev_pass_2026}@mysql:3306/${MYSQL_DATABASE:-invexia}
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: ["python", "-m", "workers.runner"]
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: infrastructure/frontend.Dockerfile
+    container_name: invexia-frontend
+    restart: unless-stopped
+    env_file:
+      - ../.env
+    environment:
+      VITE_PROXY_TARGET: http://backend:8000
+      VITE_API_BASE_URL: ""
+      VITE_WS_BASE_URL: ""
+    depends_on:
+      - backend
+    ports:
+      - "5173:5173"
+
+volumes:
+  invexia_mysql_data:
+  invexia_redis_data:

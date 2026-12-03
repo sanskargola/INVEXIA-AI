@@ -1,0 +1,401 @@
+{
+  "symbol": "RELIANCE",
+  "model_name": "Random Forest",
+  "model_version": "1.0",
+  "split": {
+    "strategy": "chronological",
+    "train_fraction": 0.7,
+    "validation_fraction": 0.15,
+    "test_fraction": 0.15,
+    "train_samples": 345,
+    "validation_samples": 73,
+    "test_samples": 75,
+    "boundary_purged_samples": 2
+  },
+  "selected_parameters": {
+    "regression": {
+      "n_estimators": 160,
+      "max_depth": 8,
+      "min_samples_split": 4,
+      "min_samples_leaf": 2,
+      "max_features": 0.8
+    },
+    "classification": {
+      "n_estimators": 160,
+      "max_depth": 8,
+      "min_samples_split": 4,
+      "min_samples_leaf": 2,
+      "max_features": 0.8
+    }
+  },
+  "validation": {
+    "regression": {
+      "sample_count": 73,
+      "model": {
+        "mae": 0.009628335730219014,
+        "mse": 0.00015295992698254922,
+        "rmse": 0.012367696915050483,
+        "r2": 0.09232256085252177
+      },
+      "zero_return_baseline": {
+        "mae": 0.009937037020944624,
+        "mse": 0.00016872630714360445,
+        "rmse": 0.012989469086286955,
+        "r2": -0.0012365029593019994
+      }
+    },
+    "classification": {
+      "sample_count": 73,
+      "accuracy": 0.5068493150684932,
+      "precision_macro": 0.4805341055341055,
+      "recall_macro": 0.46206896551724136,
+      "f1_macro": 0.46562398175301395,
+      "confusion_matrix": [
+        [
+          17,
+          1,
+          16
+        ],
+        [
+          3,
+          3,
+          4
+        ],
+        [
+          8,
+          4,
+          17
+        ]
+      ],
+      "class_order": [
+        "DOWN",
+        "NEUTRAL",
+        "UP"
+      ],
+      "roc_auc_ovr_macro": 0.6172032985420409,
+      "majority_class_baseline": {
+        "class": "UP",
+        "accuracy": 0.3972602739726027,
+        "strategy": "training_majority_class"
+      }
+    }
+  },
+  "test": {
+    "regression": {
+      "sample_count": 75,
+      "model": {
+        "mae": 0.01099073928420564,
+        "mse": 0.0003039811065071099,
+        "rmse": 0.017435053957677044,
+        "r2": 0.07686479036982785
+      },
+      "zero_return_baseline": {
+        "mae": 0.011197356720448534,
+        "mse": 0.00032945949160644456,
+        "rmse": 0.018151019023912807,
+        "r2": -0.0005084208799392975
+      }
+    },
+    "classification": {
+      "sample_count": 75,
+      "accuracy": 0.56,
+      "precision_macro": 0.48316498316498313,
+      "recall_macro": 0.5142857142857143,
+      "f1_macro": 0.47839006799699674,
+      "confusion_matrix": [
+        [
+          14,
+          4,
+          17
+        ],
+        [
+          2,
+          2,
+          1
+        ],
+        [
+          6,
+          3,
+          26
+        ]
+      ],
+      "class_order": [
+        "DOWN",
+        "NEUTRAL",
+        "UP"
+      ],
+      "roc_auc_ovr_macro": 0.6426190476190476,
+      "majority_class_baseline": {
+        "class": "UP",
+        "accuracy": 0.4666666666666667,
+        "strategy": "training_majority_class"
+      }
+    }
+  },
+  "feature_importance": {
+    "regression": [
+      {
+        "feature": "SMA 50",
+        "importance": 0.07757819304794401
+      },
+      {
+        "feature": "Volume Change",
+        "importance": 0.06204505385532977
+      },
+      {
+        "feature": "Average Volume",
+        "importance": 0.06073714707029262
+      },
+      {
+        "feature": "Volume",
+        "importance": 0.05914403526535826
+      },
+      {
+        "feature": "Previous Day Return",
+        "importance": 0.058357042807276646
+      },
+      {
+        "feature": "Open",
+        "importance": 0.04442517202024853
+      },
+      {
+        "feature": "10-Day Volatility",
+        "importance": 0.042756582671891925
+      },
+      {
+        "feature": "5-Day Volatility",
+        "importance": 0.04102007294145942
+      },
+      {
+        "feature": "EMA 50",
+        "importance": 0.037234733759379364
+      },
+      {
+        "feature": "5-Day Return",
+        "importance": 0.03447918333542544
+      },
+      {
+        "feature": "10-Day Return",
+        "importance": 0.034392689124700705
+      },
+      {
+        "feature": "20-Day Volatility",
+        "importance": 0.0330468956078627
+      },
+      {
+        "feature": "MACD Signal",
+        "importance": 0.032318835691245974
+      },
+      {
+        "feature": "ATR 14",
+        "importance": 0.03186340119192111
+      },
+      {
+        "feature": "RSI 14",
+        "importance": 0.030319431567209967
+      },
+      {
+        "feature": "SMA 5",
+        "importance": 0.028880844811683553
+      },
+      {
+        "feature": "Relative Volume",
+        "importance": 0.02814888309570876
+      },
+      {
+        "feature": "MACD",
+        "importance": 0.027946188958626442
+      },
+      {
+        "feature": "Price Change Percentage",
+        "importance": 0.02647914407250132
+      },
+      {
+        "feature": "MACD Histogram",
+        "importance": 0.023486663851100834
+      },
+      {
+        "feature": "Bollinger Lower Band",
+        "importance": 0.023266473987969664
+      },
+      {
+        "feature": "Low",
+        "importance": 0.022865694233154352
+      },
+      {
+        "feature": "Bollinger Upper Band",
+        "importance": 0.022751363728416775
+      },
+      {
+        "feature": "Daily Return",
+        "importance": 0.020624849407659004
+      },
+      {
+        "feature": "High",
+        "importance": 0.018808565035102802
+      },
+      {
+        "feature": "SMA 20",
+        "importance": 0.017122174150476555
+      },
+      {
+        "feature": "EMA 10",
+        "importance": 0.01679028895652108
+      },
+      {
+        "feature": "EMA 20",
+        "importance": 0.016012832033560957
+      },
+      {
+        "feature": "Close",
+        "importance": 0.015106630208948374
+      },
+      {
+        "feature": "SMA 10",
+        "importance": 0.011990933511022948
+      }
+    ],
+    "classification": [
+      {
+        "feature": "Volume Change",
+        "importance": 0.06773678281851177
+      },
+      {
+        "feature": "Previous Day Return",
+        "importance": 0.06640058905725148
+      },
+      {
+        "feature": "5-Day Volatility",
+        "importance": 0.06042328382591593
+      },
+      {
+        "feature": "Relative Volume",
+        "importance": 0.04787714108604661
+      },
+      {
+        "feature": "5-Day Return",
+        "importance": 0.04352068270426615
+      },
+      {
+        "feature": "10-Day Return",
+        "importance": 0.04266413610851517
+      },
+      {
+        "feature": "RSI 14",
+        "importance": 0.04256209300765178
+      },
+      {
+        "feature": "Volume",
+        "importance": 0.03733617927080112
+      },
+      {
+        "feature": "Average Volume",
+        "importance": 0.03694711089612415
+      },
+      {
+        "feature": "EMA 10",
+        "importance": 0.03529540386756471
+      },
+      {
+        "feature": "10-Day Volatility",
+        "importance": 0.035105732484807486
+      },
+      {
+        "feature": "20-Day Volatility",
+        "importance": 0.03437079451178704
+      },
+      {
+        "feature": "SMA 10",
+        "importance": 0.03377436225603148
+      },
+      {
+        "feature": "ATR 14",
+        "importance": 0.0336745580771049
+      },
+      {
+        "feature": "Price Change Percentage",
+        "importance": 0.031771589935537255
+      },
+      {
+        "feature": "Bollinger Upper Band",
+        "importance": 0.030487363039096507
+      },
+      {
+        "feature": "Daily Return",
+        "importance": 0.029434860323693173
+      },
+      {
+        "feature": "MACD Histogram",
+        "importance": 0.02941882532838253
+      },
+      {
+        "feature": "MACD Signal",
+        "importance": 0.027405969626655313
+      },
+      {
+        "feature": "Close",
+        "importance": 0.027382711513974187
+      },
+      {
+        "feature": "SMA 5",
+        "importance": 0.026162879650627916
+      },
+      {
+        "feature": "Open",
+        "importance": 0.024024887179199112
+      },
+      {
+        "feature": "Bollinger Lower Band",
+        "importance": 0.023118668117834754
+      },
+      {
+        "feature": "MACD",
+        "importance": 0.02144601644326993
+      },
+      {
+        "feature": "SMA 50",
+        "importance": 0.020680963847438425
+      },
+      {
+        "feature": "EMA 50",
+        "importance": 0.020130211562140416
+      },
+      {
+        "feature": "High",
+        "importance": 0.01934422313170883
+      },
+      {
+        "feature": "SMA 20",
+        "importance": 0.01850660084369092
+      },
+      {
+        "feature": "EMA 20",
+        "importance": 0.01824060842208922
+      },
+      {
+        "feature": "Low",
+        "importance": 0.014754771062281574
+      }
+    ]
+  },
+  "artifact_path": "C:\\Users\\sansk\\OneDrive\\\u30c9\u30ad\u30e5\u30e1\u30f3\u30c8\\Desktop\\INVEXIA-AI\\ml\\saved_models\\random_forest\\RELIANCE.joblib",
+  "feature_importance_groups": {
+    "regression": {
+      "RSI": 0.030319431567209967,
+      "MACD": 0.08375168850097325,
+      "EMA": 0.07003785474946139,
+      "Volume": 0.2100751192866894,
+      "Volatility": 0.14868695241313515,
+      "Price and bands": 0.28279604473496756
+    },
+    "classification": {
+      "RSI": 0.04256209300765178,
+      "MACD": 0.07827081139830777,
+      "EMA": 0.07366622385179435,
+      "Volume": 0.18989721407148366,
+      "Volatility": 0.16357436889961535,
+      "Price and bands": 0.23823743064188374
+    }
+  },
+  "evaluation_timestamp": "2026-12-03T05:44:59.739078+00:00"
+}

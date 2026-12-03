@@ -1,0 +1,487 @@
+{
+  "symbol": "RELIANCE",
+  "model_name": "XGBoost",
+  "model_version": "1.0",
+  "split": {
+    "strategy": "chronological",
+    "train_fraction": 0.7,
+    "validation_fraction": 0.15,
+    "test_fraction": 0.15,
+    "train_raw_samples": 346,
+    "validation_raw_samples": 74,
+    "test_raw_samples": 75,
+    "train_samples": 345,
+    "validation_samples": 73,
+    "test_samples": 75,
+    "boundary_purged_samples": 2
+  },
+  "parameter_selection": {
+    "regression_metric": "validation_mae",
+    "classification_metric": "validation_f1_macro",
+    "regression_candidates": [
+      {
+        "params": {
+          "n_estimators": 250,
+          "max_depth": 3,
+          "learning_rate": 0.05
+        },
+        "validation_mae": 0.009963020055713945,
+        "early_stopping_used": true
+      },
+      {
+        "params": {
+          "n_estimators": 250,
+          "max_depth": 5,
+          "learning_rate": 0.05
+        },
+        "validation_mae": 0.009921688973702386,
+        "early_stopping_used": true
+      }
+    ],
+    "classification_candidates": [
+      {
+        "params": {
+          "n_estimators": 250,
+          "max_depth": 3,
+          "learning_rate": 0.05
+        },
+        "validation_f1_macro": 0.3337373737373737,
+        "early_stopping_used": true,
+        "validation_classes_not_in_training": 0
+      },
+      {
+        "params": {
+          "n_estimators": 250,
+          "max_depth": 5,
+          "learning_rate": 0.05
+        },
+        "validation_f1_macro": 0.3249508720216163,
+        "early_stopping_used": true,
+        "validation_classes_not_in_training": 0
+      }
+    ],
+    "selected_regression": {
+      "params": {
+        "n_estimators": 250,
+        "max_depth": 5,
+        "learning_rate": 0.05
+      },
+      "validation_mae": 0.009921688973702386,
+      "early_stopping_used": true
+    },
+    "selected_classification": {
+      "params": {
+        "n_estimators": 250,
+        "max_depth": 3,
+        "learning_rate": 0.05
+      },
+      "validation_f1_macro": 0.3337373737373737,
+      "early_stopping_used": true,
+      "validation_classes_not_in_training": 0
+    }
+  },
+  "classification": {
+    "down_threshold": -0.002,
+    "up_threshold": 0.002,
+    "trained_classes": [
+      0,
+      1,
+      2
+    ],
+    "majority_class": 2
+  },
+  "validation": {
+    "regression": {
+      "sample_count": 73,
+      "model": {
+        "mae": 0.009921688973702386,
+        "mse": 0.0001647163518804256,
+        "rmse": 0.012834186841417948,
+        "r2": 0.022558918470216405
+      },
+      "zero_return_baseline": {
+        "mae": 0.009937037020944624,
+        "mse": 0.00016872630714360445,
+        "rmse": 0.012989469086286955,
+        "r2": -0.0012365029593019994
+      }
+    },
+    "classification": {
+      "sample_count": 73,
+      "model": {
+        "accuracy": 0.3972602739726027,
+        "balanced_accuracy": 0.32812711291413116,
+        "precision_macro": 0.3427350427350427,
+        "recall_macro": 0.32812711291413116,
+        "f1_macro": 0.3337373737373737,
+        "f1_weighted": 0.41012868410128683,
+        "confusion_matrix": [
+          [
+            16,
+            10,
+            8
+          ],
+          [
+            3,
+            1,
+            6
+          ],
+          [
+            13,
+            4,
+            12
+          ]
+        ],
+        "class_names": [
+          "DOWN",
+          "NEUTRAL",
+          "UP"
+        ],
+        "roc_auc_ovr_macro": 0.507425404585648
+      },
+      "majority_class_baseline": {
+        "class": "UP",
+        "accuracy": 0.3972602739726027,
+        "balanced_accuracy": 0.3333333333333333,
+        "precision_macro": 0.1324200913242009,
+        "recall_macro": 0.3333333333333333,
+        "f1_macro": 0.1895424836601307,
+        "f1_weighted": 0.2258930969648133,
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            34
+          ],
+          [
+            0,
+            0,
+            10
+          ],
+          [
+            0,
+            0,
+            29
+          ]
+        ],
+        "class_names": [
+          "DOWN",
+          "NEUTRAL",
+          "UP"
+        ]
+      }
+    }
+  },
+  "test": {
+    "regression": {
+      "sample_count": 75,
+      "model": {
+        "mae": 0.011137393369217008,
+        "mse": 0.00034179691630789236,
+        "rmse": 0.018487750439355577,
+        "r2": -0.03797493078555103
+      },
+      "zero_return_baseline": {
+        "mae": 0.011197356720448534,
+        "mse": 0.00032945949160644456,
+        "rmse": 0.018151019023912807,
+        "r2": -0.0005084208799392975
+      }
+    },
+    "classification": {
+      "sample_count": 75,
+      "model": {
+        "accuracy": 0.4533333333333333,
+        "balanced_accuracy": 0.4380952380952381,
+        "precision_macro": 0.3961240310077519,
+        "recall_macro": 0.4380952380952381,
+        "f1_macro": 0.39703103913630233,
+        "f1_weighted": 0.44917678812415657,
+        "confusion_matrix": [
+          [
+            11,
+            4,
+            20
+          ],
+          [
+            1,
+            2,
+            2
+          ],
+          [
+            10,
+            4,
+            21
+          ]
+        ],
+        "class_names": [
+          "DOWN",
+          "NEUTRAL",
+          "UP"
+        ],
+        "roc_auc_ovr_macro": 0.5730952380952381
+      },
+      "majority_class_baseline": {
+        "class": "UP",
+        "accuracy": 0.4666666666666667,
+        "balanced_accuracy": 0.3333333333333333,
+        "precision_macro": 0.15555555555555556,
+        "recall_macro": 0.3333333333333333,
+        "f1_macro": 0.21212121212121213,
+        "f1_weighted": 0.296969696969697,
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            35
+          ],
+          [
+            0,
+            0,
+            5
+          ],
+          [
+            0,
+            0,
+            35
+          ]
+        ],
+        "class_names": [
+          "DOWN",
+          "NEUTRAL",
+          "UP"
+        ]
+      }
+    }
+  },
+  "feature_importance": {
+    "regression": {
+      "gain": {
+        "Open": 0.0001099996516131796,
+        "High": 0.00011735211592167616,
+        "Low": 0.0002942837309092283,
+        "Close": 0.0002672326809260994,
+        "Volume": 0.000669610220938921,
+        "Adjusted Close": 0.0,
+        "SMA 5": 0.0005769402487203479,
+        "SMA 10": 0.00013277104881126434,
+        "SMA 20": 0.0007699811249040067,
+        "SMA 50": 0.0008995194802992046,
+        "EMA 10": 0.0006496290443465114,
+        "EMA 20": 0.00020362150098662823,
+        "EMA 50": 0.0009705768898129463,
+        "RSI 14": 0.0006651959847658873,
+        "MACD": 0.000686446379404515,
+        "MACD Signal": 0.0006554046412929893,
+        "MACD Histogram": 0.00043264959822408855,
+        "Bollinger Upper Band": 0.0007428021053783596,
+        "Bollinger Lower Band": 0.0006469745421782136,
+        "ATR 14": 0.00044465865357778966,
+        "VWAP": 0.0008119257399812341,
+        "Daily Return": 0.0004880778433289379,
+        "Previous Day Return": 0.00041508805588819087,
+        "5-Day Return": 0.00042926595779135823,
+        "10-Day Return": 0.00041903500095941126,
+        "20-Day Return": 0.0007005584775470197,
+        "Price Momentum": 0.0,
+        "High-Low Range": 0.00040615894249640405,
+        "Volume Change": 0.0005119580309838057,
+        "Average Volume": 0.0006785775767639279,
+        "Relative Volume": 0.000703300756867975,
+        "Rolling Volatility": 0.0004654844815377146,
+        "5-Day Volatility": 0.0005925529403612018,
+        "10-Day Volatility": 0.0004818253801204264,
+        "20-Day Volatility": 0.0
+      },
+      "weight": {
+        "Open": 97.0,
+        "High": 11.0,
+        "Low": 35.0,
+        "Close": 34.0,
+        "Volume": 24.0,
+        "Adjusted Close": 0.0,
+        "SMA 5": 3.0,
+        "SMA 10": 16.0,
+        "SMA 20": 4.0,
+        "SMA 50": 41.0,
+        "EMA 10": 9.0,
+        "EMA 20": 1.0,
+        "EMA 50": 7.0,
+        "RSI 14": 13.0,
+        "MACD": 10.0,
+        "MACD Signal": 5.0,
+        "MACD Histogram": 1.0,
+        "Bollinger Upper Band": 5.0,
+        "Bollinger Lower Band": 9.0,
+        "ATR 14": 6.0,
+        "VWAP": 1.0,
+        "Daily Return": 14.0,
+        "Previous Day Return": 41.0,
+        "5-Day Return": 31.0,
+        "10-Day Return": 5.0,
+        "20-Day Return": 35.0,
+        "Price Momentum": 0.0,
+        "High-Low Range": 6.0,
+        "Volume Change": 25.0,
+        "Average Volume": 30.0,
+        "Relative Volume": 7.0,
+        "Rolling Volatility": 19.0,
+        "5-Day Volatility": 24.0,
+        "10-Day Volatility": 9.0,
+        "20-Day Volatility": 0.0
+      },
+      "cover": {
+        "Open": 10.762887001037598,
+        "High": 8.636363983154297,
+        "Low": 75.14286041259766,
+        "Close": 23.764705657958984,
+        "Volume": 154.75,
+        "Adjusted Close": 0.0,
+        "SMA 5": 82.0,
+        "SMA 10": 7.75,
+        "SMA 20": 227.25,
+        "SMA 50": 186.0731658935547,
+        "EMA 10": 265.6666564941406,
+        "EMA 20": 20.0,
+        "EMA 50": 244.14285278320312,
+        "RSI 14": 86.15384674072266,
+        "MACD": 111.69999694824219,
+        "MACD Signal": 82.19999694824219,
+        "MACD Histogram": 23.0,
+        "Bollinger Upper Band": 240.1999969482422,
+        "Bollinger Lower Band": 101.88888549804688,
+        "ATR 14": 33.16666793823242,
+        "VWAP": 177.0,
+        "Daily Return": 87.57142639160156,
+        "Previous Day Return": 43.73170852661133,
+        "5-Day Return": 13.806451797485352,
+        "10-Day Return": 84.0,
+        "20-Day Return": 105.0,
+        "Price Momentum": 0.0,
+        "High-Low Range": 12.333333015441895,
+        "Volume Change": 155.39999389648438,
+        "Average Volume": 113.53333282470703,
+        "Relative Volume": 181.14285278320312,
+        "Rolling Volatility": 94.10526275634766,
+        "5-Day Volatility": 116.95833587646484,
+        "10-Day Volatility": 53.0,
+        "20-Day Volatility": 0.0
+      }
+    },
+    "classification": {
+      "gain": {
+        "Open": 2.7765567302703857,
+        "High": 2.404764413833618,
+        "Low": 2.610440731048584,
+        "Close": 2.365299701690674,
+        "Volume": 1.7924091815948486,
+        "Adjusted Close": 0.0,
+        "SMA 5": 1.4360952377319336,
+        "SMA 10": 3.9289841651916504,
+        "SMA 20": 2.57708477973938,
+        "SMA 50": 0.0,
+        "EMA 10": 2.9245824813842773,
+        "EMA 20": 2.619086503982544,
+        "EMA 50": 2.796802282333374,
+        "RSI 14": 2.4279372692108154,
+        "MACD": 1.996979832649231,
+        "MACD Signal": 1.8738923072814941,
+        "MACD Histogram": 3.351558208465576,
+        "Bollinger Upper Band": 1.4228403568267822,
+        "Bollinger Lower Band": 2.4095053672790527,
+        "ATR 14": 2.129366636276245,
+        "VWAP": 2.240402936935425,
+        "Daily Return": 1.9566062688827515,
+        "Previous Day Return": 1.9968929290771484,
+        "5-Day Return": 1.344397783279419,
+        "10-Day Return": 3.087254524230957,
+        "20-Day Return": 1.883866786956787,
+        "Price Momentum": 0.0,
+        "High-Low Range": 2.258228063583374,
+        "Volume Change": 2.137420654296875,
+        "Average Volume": 2.2817509174346924,
+        "Relative Volume": 3.607600688934326,
+        "Rolling Volatility": 1.8796374797821045,
+        "5-Day Volatility": 2.779195785522461,
+        "10-Day Volatility": 2.815319538116455,
+        "20-Day Volatility": 0.0
+      },
+      "weight": {
+        "Open": 33.0,
+        "High": 35.0,
+        "Low": 16.0,
+        "Close": 7.0,
+        "Volume": 41.0,
+        "Adjusted Close": 0.0,
+        "SMA 5": 25.0,
+        "SMA 10": 27.0,
+        "SMA 20": 10.0,
+        "SMA 50": 0.0,
+        "EMA 10": 45.0,
+        "EMA 20": 12.0,
+        "EMA 50": 12.0,
+        "RSI 14": 37.0,
+        "MACD": 32.0,
+        "MACD Signal": 13.0,
+        "MACD Histogram": 20.0,
+        "Bollinger Upper Band": 22.0,
+        "Bollinger Lower Band": 28.0,
+        "ATR 14": 37.0,
+        "VWAP": 7.0,
+        "Daily Return": 24.0,
+        "Previous Day Return": 82.0,
+        "5-Day Return": 16.0,
+        "10-Day Return": 36.0,
+        "20-Day Return": 8.0,
+        "Price Momentum": 0.0,
+        "High-Low Range": 33.0,
+        "Volume Change": 76.0,
+        "Average Volume": 14.0,
+        "Relative Volume": 62.0,
+        "Rolling Volatility": 49.0,
+        "5-Day Volatility": 56.0,
+        "10-Day Volatility": 23.0,
+        "20-Day Volatility": 0.0
+      },
+      "cover": {
+        "Open": 96.01571655273438,
+        "High": 134.71847534179688,
+        "Low": 69.10526275634766,
+        "Close": 116.5857162475586,
+        "Volume": 54.84149932861328,
+        "Adjusted Close": 0.0,
+        "SMA 5": 82.48628997802734,
+        "SMA 10": 64.1185531616211,
+        "SMA 20": 104.75190734863281,
+        "SMA 50": 0.0,
+        "EMA 10": 130.1443634033203,
+        "EMA 20": 95.80011749267578,
+        "EMA 50": 59.7588005065918,
+        "RSI 14": 79.81961059570312,
+        "MACD": 84.33988952636719,
+        "MACD Signal": 42.925758361816406,
+        "MACD Histogram": 21.48774528503418,
+        "Bollinger Upper Band": 28.399999618530273,
+        "Bollinger Lower Band": 40.34614181518555,
+        "ATR 14": 47.75358963012695,
+        "VWAP": 144.05154418945312,
+        "Daily Return": 69.37342834472656,
+        "Previous Day Return": 65.46127319335938,
+        "5-Day Return": 32.12225341796875,
+        "10-Day Return": 56.32925033569336,
+        "20-Day Return": 30.653581619262695,
+        "Price Momentum": 0.0,
+        "High-Low Range": 66.672607421875,
+        "Volume Change": 105.60867309570312,
+        "Average Volume": 14.947382926940918,
+        "Relative Volume": 91.92294311523438,
+        "Rolling Volatility": 27.945802688598633,
+        "5-Day Volatility": 95.47837829589844,
+        "10-Day Volatility": 24.59379005432129,
+        "20-Day Volatility": 0.0
+      }
+    }
+  },
+  "artifact_path": "C:\\Users\\sansk\\OneDrive\\\u30c9\u30ad\u30e5\u30e1\u30f3\u30c8\\Desktop\\INVEXIA-AI\\ml\\saved_models\\xgboost\\RELIANCE.joblib",
+  "evaluation_timestamp": "2026-12-03T05:45:03.088246+00:00"
+}

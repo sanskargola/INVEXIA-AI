@@ -1,0 +1,47 @@
+{
+  "symbol": "INFY",
+  "model_name": "Linear Regression",
+  "model_version": "1.0",
+  "split": {
+    "strategy": "chronological",
+    "train_fraction": 0.7,
+    "validation_fraction": 0.15,
+    "test_fraction": 0.15,
+    "train_samples": 345,
+    "validation_samples": 73,
+    "test_samples": 75,
+    "boundary_purged_samples": 2
+  },
+  "validation": {
+    "sample_count": 73,
+    "model": {
+      "mae": 0.01737036718736097,
+      "mse": 0.0005385353729202569,
+      "rmse": 0.02320636492258658,
+      "r2": -0.07966789369632488
+    },
+    "zero_return_baseline": {
+      "mae": 0.01689085551842351,
+      "mse": 0.0004994767375142493,
+      "rmse": 0.022348976207295253,
+      "r2": -0.0013622581894419117
+    }
+  },
+  "test": {
+    "sample_count": 75,
+    "model": {
+      "mae": 0.018083399921831035,
+      "mse": 0.0004985542135271878,
+      "rmse": 0.02232832760255877,
+      "r2": -0.2096270276194332
+    },
+    "zero_return_baseline": {
+      "mae": 0.01614332222582482,
+      "mse": 0.00041221336656910713,
+      "rmse": 0.020303038358066194,
+      "r2": -0.00014083888751881268
+    }
+  },
+  "artifact_path": "C:\\Users\\sansk\\OneDrive\\\u30c9\u30ad\u30e5\u30e1\u30f3\u30c8\\Desktop\\INVEXIA-AI\\ml\\saved_models\\linear_regression\\INFY.joblib",
+  "evaluation_timestamp": "2026-12-03T17:44:26.509201+00:00"
+}

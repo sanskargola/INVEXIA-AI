@@ -1,0 +1,47 @@
+{
+  "symbol": "RELIANCE",
+  "model_name": "Linear Regression",
+  "model_version": "1.0",
+  "split": {
+    "strategy": "chronological",
+    "train_fraction": 0.7,
+    "validation_fraction": 0.15,
+    "test_fraction": 0.15,
+    "train_samples": 345,
+    "validation_samples": 73,
+    "test_samples": 75,
+    "boundary_purged_samples": 2
+  },
+  "validation": {
+    "sample_count": 73,
+    "model": {
+      "mae": 0.010568231241354302,
+      "mse": 0.00017770455196712838,
+      "rmse": 0.013330587082612992,
+      "r2": -0.0545141844424073
+    },
+    "zero_return_baseline": {
+      "mae": 0.009937037020944624,
+      "mse": 0.00016872630714360445,
+      "rmse": 0.012989469086286955,
+      "r2": -0.0012365029593019994
+    }
+  },
+  "test": {
+    "sample_count": 75,
+    "model": {
+      "mae": 0.013059060632230668,
+      "mse": 0.0003748178144939265,
+      "rmse": 0.01936021215002373,
+      "r2": -0.13483056464056653
+    },
+    "zero_return_baseline": {
+      "mae": 0.011259620451825008,
+      "mse": 0.0003304056086424076,
+      "rmse": 0.018177062706675344,
+      "r2": -0.0003643608090808659
+    }
+  },
+  "artifact_path": "C:\\Users\\sansk\\OneDrive\\\u30c9\u30ad\u30e5\u30e1\u30f3\u30c8\\Desktop\\INVEXIA-AI\\ml\\saved_models\\linear_regression\\RELIANCE.joblib",
+  "evaluation_timestamp": "2026-12-03T19:52:02.805324+00:00"
+}

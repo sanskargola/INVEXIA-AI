@@ -1,0 +1,135 @@
+{
+  "symbol": "RELIANCE",
+  "model_name": "Support Vector Machine",
+  "model_version": "1.0",
+  "split": {
+    "strategy": "chronological",
+    "train_fraction": 0.7,
+    "validation_fraction": 0.15,
+    "test_fraction": 0.15,
+    "train_samples": 345,
+    "validation_samples": 73,
+    "test_samples": 75,
+    "boundary_purged_samples": 2
+  },
+  "selected_parameters": {
+    "classification": {
+      "kernel": "rbf",
+      "C": 1.0,
+      "gamma": "scale"
+    },
+    "regression": {
+      "kernel": "linear",
+      "C": 1.0,
+      "epsilon": 0.01
+    }
+  },
+  "validation": {
+    "classification": {
+      "sample_count": 73,
+      "accuracy": 0.5342465753424658,
+      "precision_macro": 0.5252525252525252,
+      "recall_macro": 0.4598377281947261,
+      "f1_macro": 0.46890820622163903,
+      "confusion_matrix": [
+        [
+          19,
+          1,
+          14
+        ],
+        [
+          4,
+          2,
+          4
+        ],
+        [
+          10,
+          1,
+          18
+        ]
+      ],
+      "class_order": [
+        "DOWN",
+        "NEUTRAL",
+        "UP"
+      ],
+      "roc_auc_ovr_macro": null,
+      "baseline": {
+        "class": "UP",
+        "accuracy": 0.3972602739726027,
+        "strategy": "training_majority_class"
+      }
+    },
+    "regression": {
+      "sample_count": 73,
+      "model": {
+        "mae": 0.011112784101223065,
+        "mse": 0.00018979809888832003,
+        "rmse": 0.013776723082370497,
+        "r2": -0.1262783380752046
+      },
+      "zero_return_baseline": {
+        "mae": 0.009937037020944624,
+        "mse": 0.00016872630714360445,
+        "rmse": 0.012989469086286955,
+        "r2": -0.0012365029593019994
+      }
+    }
+  },
+  "test": {
+    "classification": {
+      "sample_count": 75,
+      "accuracy": 0.44,
+      "precision_macro": 0.3461538461538461,
+      "recall_macro": 0.3142857142857143,
+      "f1_macro": 0.296455938697318,
+      "confusion_matrix": [
+        [
+          7,
+          4,
+          24
+        ],
+        [
+          3,
+          0,
+          2
+        ],
+        [
+          3,
+          6,
+          26
+        ]
+      ],
+      "class_order": [
+        "DOWN",
+        "NEUTRAL",
+        "UP"
+      ],
+      "roc_auc_ovr_macro": null,
+      "baseline": {
+        "class": "UP",
+        "accuracy": 0.4666666666666667,
+        "strategy": "training_majority_class"
+      }
+    },
+    "regression": {
+      "sample_count": 75,
+      "model": {
+        "mae": 0.012536725490497615,
+        "mse": 0.000361482145752855,
+        "rmse": 0.01901268381246727,
+        "r2": -0.09775538431143027
+      },
+      "zero_return_baseline": {
+        "mae": 0.011197356720448534,
+        "mse": 0.00032945949160644456,
+        "rmse": 0.018151019023912807,
+        "r2": -0.0005084208799392975
+      }
+    }
+  },
+  "validation_macro_f1": 0.46890820622163903,
+  "validation_svr_mae": 0.011112784101223065,
+  "artifact_path": "C:\\Users\\sansk\\OneDrive\\\u30c9\u30ad\u30e5\u30e1\u30f3\u30c8\\Desktop\\INVEXIA-AI\\ml\\saved_models\\svm\\RELIANCE.joblib",
+  "evaluation_timestamp": "2026-12-03T05:45:00.604265+00:00"
+}

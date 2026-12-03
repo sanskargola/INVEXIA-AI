@@ -1,0 +1,47 @@
+{
+  "symbol": "TCS",
+  "model_name": "Linear Regression",
+  "model_version": "1.0",
+  "split": {
+    "strategy": "chronological",
+    "train_fraction": 0.7,
+    "validation_fraction": 0.15,
+    "test_fraction": 0.15,
+    "train_samples": 345,
+    "validation_samples": 73,
+    "test_samples": 75,
+    "boundary_purged_samples": 2
+  },
+  "validation": {
+    "sample_count": 73,
+    "model": {
+      "mae": 0.018235027825489282,
+      "mse": 0.0005928639244198819,
+      "rmse": 0.02434879718630639,
+      "r2": -0.14606198748271582
+    },
+    "zero_return_baseline": {
+      "mae": 0.01618938606088406,
+      "mse": 0.0005173058709424485,
+      "rmse": 0.022744359101598104,
+      "r2": -1.1303924396521836e-06
+    }
+  },
+  "test": {
+    "sample_count": 75,
+    "model": {
+      "mae": 0.019659348987382655,
+      "mse": 0.0006408586335946322,
+      "rmse": 0.025315185829747174,
+      "r2": -0.6838355505306768
+    },
+    "zero_return_baseline": {
+      "mae": 0.014416373181466883,
+      "mse": 0.00038148353310628124,
+      "rmse": 0.019531603444322775,
+      "r2": -0.0023357747142678242
+    }
+  },
+  "artifact_path": "C:\\Users\\sansk\\OneDrive\\\u30c9\u30ad\u30e5\u30e1\u30f3\u30c8\\Desktop\\INVEXIA-AI\\ml\\saved_models\\linear_regression\\TCS.joblib",
+  "evaluation_timestamp": "2026-12-03T17:44:26.159736+00:00"
+}
